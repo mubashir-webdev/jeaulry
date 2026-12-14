@@ -9,7 +9,7 @@
     <title>Warod Al.Wadi Jewelry — E-Commerce Preview</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #ffffff; --bg-soft: #fdf6e3; --bg-warm: #fffaf0; --surface: #ffffff;
@@ -33,6 +33,15 @@
       a { color: inherit; }
       h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; }
       button { font-family: inherit; cursor: pointer; }
+      /* Preloader — brief brand splash, fades as soon as the page is ready (hard cap ~1.2s) */
+      #preloader { position: fixed; inset: 0; z-index: 999; background: var(--burgundy-deep); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem; padding: 1.5rem; text-align: center; opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0.45s ease; }
+      #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #preloader .pl-logo { width: 76px; height: 57px; }
+      #preloader .pl-name { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 700; line-height: 1.1; color: #fdf3d8; margin-top: 0.35rem; }
+      #preloader .pl-sub { font-size: 0.7rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--yellow-bright); font-weight: 600; text-indent: 0.42em; }
+      #preloader .pl-line { width: 168px; max-width: 60vw; height: 2px; background: rgba(245, 207, 94, 0.22); border-radius: 999px; overflow: hidden; margin-top: 1.15rem; }
+      #preloader .pl-line i { display: block; height: 100%; width: 0; background: var(--yellow-bright); border-radius: 999px; animation: plfill 1.05s ease forwards; }
+      @keyframes plfill { from { width: 0; } to { width: 100%; } }
       .ribbon { background: var(--burgundy-deep); color: #f3dfae; text-align: center; font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.55rem 1rem; }
       .ribbon strong { color: var(--yellow-bright); font-weight: 600; }
       header.site { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 2px solid var(--yellow); }
@@ -93,9 +102,23 @@
       .hero-photo img { width: auto; max-width: 100%; height: auto; max-height: 540px; object-fit: contain; border-radius: 18px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32); border: 1px solid rgba(245, 207, 94, 0.45); }
       @media (max-width: 860px) {
         .hero-in { grid-template-columns: 1fr; min-height: 0; }
-        .hero-text { padding: 2.6rem 1.25rem 1.6rem; order: 1; }
-        .hero-photo { order: 2; padding: 0.4rem 1.25rem 2.6rem; }
+        .hero-text { padding: 2rem 1.25rem 1.35rem; order: 1; gap: 0.95rem; }
+        .hero h1 { font-size: clamp(2.15rem, 9.4vw, 2.75rem); line-height: 1.08; }
+        .hero p.lede { font-size: 1rem; line-height: 1.55; }
+        .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.13em; gap: 0.5rem; line-height: 1.5; }
+        .hero-eyebrow::before { width: 22px; flex: none; }
+        .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.1rem; }
+        .hero-actions .btn { min-height: 2.85rem; padding: 0.6rem 0.55rem; font-size: 0.84rem; letter-spacing: 0.02em; white-space: nowrap; }
+        .hero-stats { margin-top: 0.35rem; padding-top: 0.85rem; gap: 0.5rem 1.4rem; }
+        .hero-stats .stat b { font-size: 1.25rem; }
+        .hero-stats .stat span { font-size: 0.78rem; }
+        .hero-photo { order: 2; padding: 0.25rem 1.25rem 2.2rem; }
         .hero-photo img { max-height: none; width: 100%; }
+      }
+      @media (max-width: 380px) {
+        .hero-eyebrow { font-size: 0.56rem; letter-spacing: 0.1em; }
+        .hero-eyebrow::before { width: 16px; }
+        .hero-actions .btn { font-size: 0.78rem; padding: 0.55rem 0.4rem; }
       }
       .trust { background: var(--yellow); color: var(--burgundy-deep); }
       .trust-in { max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: center; font-weight: 600; font-size: 0.92rem; }
@@ -266,6 +289,7 @@
       .wa-float { position: fixed; right: 0.85rem; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 0.85rem); z-index: 55; width: 3.15rem; height: 3.15rem; border-radius: 999px; background: var(--wa); color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(18, 140, 70, 0.35); transition: transform 0.25s ease, background 0.25s ease; }
       .wa-float:hover { background: var(--wa-deep); transform: translateY(-2px); }
       .wa-float svg { width: 24px; height: 24px; }
+
       button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--yellow-deep); outline-offset: 2px; }
       section[id] { scroll-margin-top: 148px; }
       @media (max-width: 900px) { section[id] { scroll-margin-top: 168px; } }
@@ -285,18 +309,78 @@
         .cart-btn svg { width: 16px; height: 16px; }
         .cart-count { min-width: 1.25rem; height: 1.25rem; font-size: 0.72rem; }
       }
-      .ask-btn { width: 100%; background: var(--wa); color: #fff; border: none; border-radius: 999px; min-height: 2.75rem; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.9rem; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; }
+      .ask-btn { width: 100%; background: var(--wa); color: #fff; border: none; border-radius: 999px; min-height: 2.75rem; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.88rem; white-space: normal; text-align: center; line-height: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; }
       .ask-btn svg { width: 17px; height: 17px; flex: none; }
       .ask-btn:hover { background: var(--wa-deep); transform: translateY(-1px); }
       .drawer-foot .btn[hidden] { display: none; }
+      .lang-switch { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); flex: none; }
+      .lang-switch button { border: none; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: 0.82rem; padding: 0.4rem 0.75rem; min-height: 2.75rem; line-height: 1; transition: background 0.2s ease, color 0.2s ease; }
+      .lang-switch button.active { background: var(--burgundy); color: #fff; }
+      .lang-switch button[data-lang="ar"] { font-family: "Tajawal", sans-serif; font-size: 0.95rem; }
+      html[dir="rtl"] body { font-family: "Tajawal", "Segoe UI", system-ui, sans-serif; }
+      html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .brand .name, html[dir="rtl"] footer .fname, html[dir="rtl"] .delivery-banner b, html[dir="rtl"] .hero-stats .stat b { font-family: "Tajawal", sans-serif; font-weight: 800; }
+      html[dir="rtl"] .brand { margin-right: 0; margin-left: auto; }
+      html[dir="rtl"] .brand .sub, html[dir="rtl"] .sec-head .kicker, html[dir="rtl"] .hero-eyebrow, html[dir="rtl"] .pcard .cat-tag, html[dir="rtl"] .field label, html[dir="rtl"] nav.main a, html[dir="rtl"] .mobile-nav a, html[dir="rtl"] .ribbon { letter-spacing: 0.02em; }
+      html[dir="rtl"] .search-box svg { left: auto; right: 1rem; }
+      html[dir="rtl"] .search-box input { padding: 0.7rem 2.8rem 0.7rem 1.2rem; }
+      html[dir="rtl"] .pcard .cat-tag { left: auto; right: 0.7rem; }
+      html[dir="rtl"] .chip .cnt { margin-left: 0; margin-right: 0.3rem; }
+      html[dir="rtl"] .pcard .price .was { margin-left: 0; margin-right: 0.45rem; }
+      html[dir="rtl"] .remove-btn { margin-left: 0; margin-right: auto; }
+      html[dir="rtl"] .drawer { right: auto; left: 0; transform: translateX(-105%); box-shadow: 18px 0 44px rgba(0,0,0,0.28); }
+      html[dir="rtl"] .drawer.open { transform: none; }
+      html[dir="rtl"] .wa-float { right: auto; left: 0.85rem; }
+      @media (max-width: 640px) {
+        .lang-switch button { padding: 0.35rem 0.55rem; min-height: 2.5rem; font-size: 0.78rem; }
+        html[dir="rtl"] .pcard .cat-tag { right: 0.5rem; }
+      }
+      @media (max-width: 480px) {
+        .cart-btn .cart-label { display: none; }
+        .brand .name { font-size: 0.92rem; }
+      }
+      @media (max-width: 560px) {
+        .ask-btn { font-size: 0.8rem; padding: 0.55rem 0.5rem; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .pcard, .pcard .ph img, .btn, .drawer, .overlay, .cart-btn, .wa-float { transition: none; }
+        #preloader { display: none; }
+        #preloader .pl-line i { animation: none; }
       }
     </style>
   </head>
   <body>
-    <div class="ribbon">E-Commerce Design Preview &nbsp;·&nbsp; Prepared for <strong>Warod Al.Wadi Jewelry</strong></div>
+    <div id="preloader" role="status" aria-label="Loading Warod Al.Wadi Jewelry">
+      <svg class="pl-logo" viewBox="0 0 64 48" aria-hidden="true">
+        <path d="M32 3 C38.5 11 38.5 21 32 29 C25.5 21 25.5 11 32 3 Z" fill="#e9b949"/>
+        <path d="M17.5 10.5 C24.5 16.5 27 24.5 25 33.5 C16.5 29.5 13.5 19 17.5 10.5 Z" fill="#c9a227"/>
+        <path d="M46.5 10.5 C52.5 19 49.5 29.5 39 33.5 C37 24.5 39.5 16.5 46.5 10.5 Z" fill="#c9a227"/>
+        <path d="M4.5 21 C12 23.5 17.5 29.5 18.5 37.5 C10 36.5 4.5 29.5 4.5 21 Z" fill="#d9b64a"/>
+        <path d="M59.5 21 C59.5 29.5 54 36.5 45.5 37.5 C46.5 29.5 52 23.5 59.5 21 Z" fill="#d9b64a"/>
+        <path d="M9 42.5 Q32 49 55 42.5" fill="none" stroke="#e9b949" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div class="pl-name">Warod Al.Wadi</div>
+      <div class="pl-sub">Jewelry</div>
+      <div class="pl-line" aria-hidden="true"><i></i></div>
+    </div>
+    <script>
+      (function () {
+        var pl = document.getElementById("preloader");
+        if (!pl) return;
+        var hidden = false;
+        function hidePreloader() {
+          if (hidden) return;
+          hidden = true;
+          pl.classList.add("done");
+          setTimeout(function () { if (pl.parentNode) pl.parentNode.removeChild(pl); }, 600);
+        }
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hidePreloader(); return; }
+        window.addEventListener("load", hidePreloader);
+        if (document.readyState === "complete") hidePreloader();
+        setTimeout(hidePreloader, 1200);
+      })();
+    </script>
+    <div class="ribbon" data-i18n="ribbon">E-Commerce Design Preview &nbsp;·&nbsp; Prepared for <strong>Warod Al.Wadi Jewelry</strong></div>
     <header class="site">
       <div class="header-in">
         <a class="brand" href="#top" aria-label="Warod Al.Wadi Jewelry — home">
@@ -309,47 +393,48 @@
             <path d="M9 42.5 Q32 49 55 42.5" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
           <span>
-            <span class="name">Warod Al.Wadi</span><br />
-            <span class="sub">Jewelry</span>
+            <span class="name" data-i18n="brandName">Warod Al.Wadi</span><br />
+            <span class="sub" data-i18n="brandSub">Jewelry</span>
           </span>
         </a>
         <nav class="main" aria-label="Main">
-          <a href="#shop">Shop</a>
-          <a href="#checkout">Checkout</a>
-          <a href="#locations">Locations</a>
+          <a href="#shop" data-i18n="navShop">Shop</a>
+          <a href="#checkout" data-i18n="navCheckout">Checkout</a>
+          <a href="#locations" data-i18n="navLocations">Locations</a>
         </nav>
         <div class="head-actions">
+          <div class="lang-switch" role="group" aria-label="Language"><button type="button" id="langEn" class="active" aria-pressed="true">EN</button><button type="button" id="langAr" data-lang="ar" aria-pressed="false">عربي</button></div>
           <a class="btn btn-wa btn-sm" href="https://wa.me/966546751800" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.6.35-1.1.25-1.21-.11-.1-.23-.16-.48-.29"/></svg>
-            WhatsApp
+            <span data-i18n="headWa">WhatsApp</span>
           </a>
           <button class="cart-btn" id="cartOpen" type="button" aria-label="Open shopping cart">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            <span class="cart-label">Cart</span> <span class="cart-count" id="cartCount">0</span>
+            <span class="cart-label" data-i18n="cartLabel">Cart</span> <span class="cart-count" id="cartCount">0</span>
           </button>
         </div>
       </div>
       <nav class="mobile-nav" aria-label="Sections">
-        <a href="#shop">Shop</a>
-        <a href="#checkout">Checkout</a>
-        <a href="#locations">Locations</a>
+        <a href="#shop" data-i18n="navShop">Shop</a>
+        <a href="#checkout" data-i18n="navCheckout">Checkout</a>
+        <a href="#locations" data-i18n="navLocations">Locations</a>
       </nav>
     </header>
     <main id="top">
       <section class="hero">
         <div class="hero-in">
           <div class="hero-text">
-            <span class="hero-eyebrow">Al Batha · Villaggio Mall Gate 3 · Riyadh</span>
-            <h1>Shop gold online, <em>pay securely</em></h1>
-            <p class="lede">Browse more than 1,000 gold pieces — rings, necklaces, jewelry sets, bracelets and earrings — order online and pay your way, with FREE delivery in Riyadh.</p>
+            <span class="hero-eyebrow" data-i18n="heroEyebrow">Al Batha · Villaggio Mall Gate 3 · Riyadh</span>
+            <h1 data-i18n="heroH1">Shop gold online, <em>pay securely</em></h1>
+            <p class="lede" data-i18n="heroLede">Browse more than 1,000 gold pieces — rings, necklaces, jewelry sets, bracelets and earrings — order online and pay your way, with FREE delivery in Riyadh.</p>
             <div class="hero-actions">
-              <a class="btn btn-yellow" href="#shop">Shop the Collection</a>
-              <a class="btn btn-ghost" href="#locations">Visit Our Stores</a>
+              <a class="btn btn-yellow" href="#shop" data-i18n="heroShop">Shop the Collection</a>
+              <a class="btn btn-ghost" href="#locations" data-i18n="heroVisit">Visit Our Stores</a>
             </div>
             <div class="hero-stats">
-              <div class="stat"><b>1,000+</b><span>Gold pieces in store</span></div>
-              <div class="stat"><b>2</b><span>Riyadh locations</span></div>
-              <div class="stat"><b>FREE</b><span>Delivery in Riyadh</span></div>
+              <div class="stat"><b>1,000+</b><span data-i18n="statPieces">Gold pieces in store</span></div>
+              <div class="stat"><b>2</b><span data-i18n="statLocs">Riyadh locations</span></div>
+              <div class="stat"><b data-i18n="statFreeB">FREE</b><span data-i18n="statFree">Delivery in Riyadh</span></div>
             </div>
           </div>
           <div class="hero-photo">
@@ -359,76 +444,76 @@
       </section>
       <div class="trust">
         <div class="trust-in">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Secure online payment</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Cash · Mada · Visa · Tabby · Tamara</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> FREE delivery in Riyadh</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="trustSecure">Secure online payment</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> <span data-i18n="trustPay">Cash · Mada · Visa · Tabby · Tamara</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> <span data-i18n="trustDelivery">FREE delivery in Riyadh</span></span>
         </div>
       </div>
       <section class="block shop" id="shop">
         <div class="wrap">
           <div class="sec-head">
-            <p class="kicker">Online Store</p>
-            <h2>Shop the collection</h2>
-            <p>Your real products, live in the store: search and filter by category, add pieces to your cart, and check out online. Prices are your poster prices where printed — other pieces show their karat and weight.</p>
+            <p class="kicker" data-i18n="shopKicker">Online Store</p>
+            <h2 data-i18n="shopH2">Shop the collection</h2>
+            <p data-i18n="shopP">Your real products, live in the store: search and filter by category, add pieces to your cart, and check out online. Prices are your poster prices where printed — other pieces show their karat and weight.</p>
             <div class="ornament" aria-hidden="true"><i></i></div>
           </div>
           <div class="toolbar">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="searchInput" placeholder="Search rings, necklaces, sets…" aria-label="Search products" />
+              <input type="search" id="searchInput" placeholder="Search rings, necklaces, sets…" aria-label="Search products" data-i18n-ph="searchPh" />
             </div>
             <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
             <p class="result-note" id="resultNote"></p>
           </div>
           <div class="pgrid" id="productGrid"></div>
-          <p class="catalog-note" id="catalogNote">Every photo above is your own product poster. The full website will carry your complete catalogue of 1,000+ pieces, each with its photo, karat, weight and price.</p>
+          <p class="catalog-note" id="catalogNote" data-i18n="catalogNote">Every photo above is your own product poster. The full website will carry your complete catalogue of 1,000+ pieces, each with its photo, karat, weight and price.</p>
         </div>
       </section>
       <section class="block" id="checkout">
         <div class="wrap">
           <div class="sec-head">
-            <p class="kicker">Checkout</p>
-            <h2>Complete your order</h2>
-            <p>Pay the way you already accept in store — Cash, Mada, Visa, Tabby or Tamara. Delivery in Riyadh is FREE.</p>
+            <p class="kicker" data-i18n="coKicker">Checkout</p>
+            <h2 data-i18n="coH2">Complete your order</h2>
+            <p data-i18n="coP">Pay the way you already accept in store — Cash, Mada, Visa, Tabby or Tamara. Delivery in Riyadh is FREE.</p>
             <div class="ornament" aria-hidden="true"><i></i></div>
           </div>
           <div class="checkout-grid">
             <div class="panel">
-              <h3>Delivery &amp; payment</h3>
+              <h3 data-i18n="coPanelH">Delivery &amp; payment</h3>
               <form id="checkoutForm">
                 <div class="field-row">
-                  <div class="field"><label for="coName">Full name</label><input id="coName" type="text" placeholder="Your name" autocomplete="name" /></div>
-                  <div class="field"><label for="coPhone">Mobile number</label><input id="coPhone" type="tel" placeholder="05x xxx xxxx" autocomplete="tel" /></div>
+                  <div class="field"><label for="coName" data-i18n="lblName">Full name</label><input id="coName" type="text" placeholder="Your name" autocomplete="name" data-i18n-ph="phName" /></div>
+                  <div class="field"><label for="coPhone" data-i18n="lblPhone">Mobile number</label><input id="coPhone" type="tel" placeholder="05x xxx xxxx" autocomplete="tel" data-i18n-ph="phPhone" /></div>
                 </div>
                 <div class="field">
-                  <label for="coCity">City</label>
+                  <label for="coCity" data-i18n="lblCity">City</label>
                   <select id="coCity">
-                    <option value="Riyadh">Riyadh — FREE delivery</option>
-                    <option value="pickup-batha">Store pickup — Al Batha</option>
-                    <option value="pickup-villaggio">Store pickup — Villaggio Mall, Gate 3</option>
+                    <option value="Riyadh" data-i18n="optRiyadh">Riyadh — FREE delivery</option>
+                    <option value="pickup-batha" data-i18n="optBatha">Store pickup — Al Batha</option>
+                    <option value="pickup-villaggio" data-i18n="optVillaggio">Store pickup — Villaggio Mall, Gate 3</option>
                   </select>
                 </div>
-                <div class="field"><label for="coAddress">Delivery address (Riyadh)</label><input id="coAddress" type="text" placeholder="District, street, building" autocomplete="street-address" /></div>
-                <h3 style="margin-top:1.4rem;">Payment method</h3>
+                <div class="field"><label for="coAddress" data-i18n="lblAddress">Delivery address (Riyadh)</label><input id="coAddress" type="text" placeholder="District, street, building" autocomplete="street-address" data-i18n-ph="phAddress" /></div>
+                <h3 style="margin-top:1.4rem;" data-i18n="payH">Payment method</h3>
                 <div class="pay-opts">
-                  <label class="pay-opt"><input type="radio" name="pay" value="mada" checked /><span class="pay-badge">mada</span><span class="pay-txt"><b>Mada</b><span>Pay with your Saudi bank card</span></span></label>
-                  <label class="pay-opt"><input type="radio" name="pay" value="visa" /><span class="pay-badge visa">VISA</span><span class="pay-txt"><b>Visa</b><span>Credit or debit card</span></span></label>
-                  <label class="pay-opt"><input type="radio" name="pay" value="tabby" /><span class="pay-badge tabby">tabby</span><span class="pay-txt"><b>Tabby</b><span>Buy now, pay later in installments</span></span></label>
-                  <label class="pay-opt"><input type="radio" name="pay" value="tamara" /><span class="pay-badge tamara">tamara</span><span class="pay-txt"><b>Tamara</b><span>Pay later or split your payment</span></span></label>
-                  <label class="pay-opt"><input type="radio" name="pay" value="cash" /><span class="pay-badge cash">COD</span><span class="pay-txt"><b>Cash on Delivery</b><span>Pay on delivery or in store</span></span></label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="mada" checked /><span class="pay-badge">mada</span><span class="pay-txt"><b data-i18n="payMadaB">Mada</b><span data-i18n="payMadaS">Pay with your Saudi bank card</span></span></label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="visa" /><span class="pay-badge visa">VISA</span><span class="pay-txt"><b data-i18n="payVisaB">Visa</b><span data-i18n="payVisaS">Credit or debit card</span></span></label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="tabby" /><span class="pay-badge tabby">tabby</span><span class="pay-txt"><b data-i18n="payTabbyB">Tabby</b><span data-i18n="payTabbyS">Buy now, pay later in installments</span></span></label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="tamara" /><span class="pay-badge tamara">tamara</span><span class="pay-txt"><b data-i18n="payTamaraB">Tamara</b><span data-i18n="payTamaraS">Pay later or split your payment</span></span></label>
+                  <label class="pay-opt"><input type="radio" name="pay" value="cash" /><span class="pay-badge cash">COD</span><span class="pay-txt"><b data-i18n="payCashB">Cash on Delivery</b><span data-i18n="payCashS">Pay on delivery or in store</span></span></label>
                 </div>
                 <button class="btn btn-burgundy place-btn" type="submit" id="placeBtn">Place Order &amp; Pay</button>
                 <div class="demo-msg" id="demoMsg" role="status"></div>
-                <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> In the full website, this step opens the secure payment gateway for the selected method.</div>
+                <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="secureNote1">In the full website, this step opens the secure payment gateway for the selected method.</span></div>
               </form>
             </div>
             <div class="panel">
-              <h3>Order summary</h3>
+              <h3 data-i18n="sumH">Order summary</h3>
               <div id="summaryBody"></div>
-              <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> Delivery is FREE within Riyadh. Store pickup is also available at both locations.</div>
+              <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> <span data-i18n="secureNote2">Delivery is FREE within Riyadh. Store pickup is also available at both locations.</span></div>
               <a class="btn btn-wa" style="width:100%; margin-top:1rem;" href="https://wa.me/966546751800?text=Hello%20Warod%20Al.Wadi%20Jewelry%2C%20I%20would%20like%20to%20order%20on%20WhatsApp." target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.6.35-1.1.25-1.21-.11-.1-.23-.16-.48-.29"/></svg>
-                Order on WhatsApp instead
+                <span data-i18n="waInstead">Order on WhatsApp instead</span>
               </a>
             </div>
           </div>
@@ -437,44 +522,44 @@
       <section class="block loc" id="locations">
         <div class="wrap">
           <div class="sec-head">
-            <p class="kicker">Visit Us</p>
-            <h2>Two Riyadh locations</h2>
+            <p class="kicker" data-i18n="locKicker">Visit Us</p>
+            <h2 data-i18n="locH2">Two Riyadh locations</h2>
             <div class="ornament" aria-hidden="true"><i></i></div>
           </div>
           <div class="loc-grid">
             <div class="loc-card">
-              <span class="gate">Location 1</span>
-              <h3>Al Batha, Riyadh</h3>
-              <p>Our Batha store in the heart of Riyadh's gold district.</p>
-              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Al Batha, Riyadh, Saudi Arabia</span></div>
+              <span class="gate" data-i18n="gate1">Location 1</span>
+              <h3 data-i18n="loc1H">Al Batha, Riyadh</h3>
+              <p data-i18n="loc1P">Our Batha store in the heart of Riyadh's gold district.</p>
+              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="loc1Addr">Al Batha, Riyadh, Saudi Arabia</span></div>
               <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+966546751800" dir="ltr">+966 54 675 1800</a></div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1rem;"><a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Batha+Gold+Market+Riyadh" target="_blank" rel="noopener">Get Directions</a></div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1rem;"><a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Batha+Gold+Market+Riyadh" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a></div>
             </div>
             <div class="loc-card">
-              <span class="gate">Location 2 · Gate 3</span>
-              <h3>Villaggio Mall, Gate 3</h3>
-              <p>Find us inside Villaggio Mall — enter through Gate 3.</p>
-              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Villaggio Mall, Gate 3, Al Batha, Riyadh, Saudi Arabia</span></div>
+              <span class="gate" data-i18n="gate2">Location 2 · Gate 3</span>
+              <h3 data-i18n="loc2H">Villaggio Mall, Gate 3</h3>
+              <p data-i18n="loc2P">Find us inside Villaggio Mall — enter through Gate 3.</p>
+              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="loc2Addr">Villaggio Mall, Gate 3, Al Batha, Riyadh, Saudi Arabia</span></div>
               <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+966546751800" dir="ltr">+966 54 675 1800</a></div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1rem;"><a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Villaggio+Mall+Gate+3+Batha+Riyadh" target="_blank" rel="noopener">Get Directions</a></div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1rem;"><a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Villaggio+Mall+Gate+3+Batha+Riyadh" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a></div>
             </div>
           </div>
           <div class="delivery-banner">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-            <div class="grow"><b>FREE delivery — Riyadh</b><p>Delivery is free within Riyadh on all orders. Customers outside Riyadh are welcome to order for store pickup, or contact us on WhatsApp.</p></div>
-            <a class="btn btn-yellow" href="#shop">Start Shopping</a>
+            <div class="grow"><b data-i18n="delivB">FREE delivery — Riyadh</b><p data-i18n="delivP">Delivery is free within Riyadh on all orders. Customers outside Riyadh are welcome to order for store pickup, or contact us on WhatsApp.</p></div>
+            <a class="btn btn-yellow" href="#shop" data-i18n="startShop">Start Shopping</a>
           </div>
         </div>
       </section>
       <section class="block wa-band">
         <div class="wrap">
           <div class="inner">
-            <h2>Questions about a piece?</h2>
-            <p>Message the shop on WhatsApp for today's gold price, availability, or help choosing a piece — or order directly in the chat if you prefer.</p>
+            <h2 data-i18n="bandH">Questions about a piece?</h2>
+            <p data-i18n="bandP">Message the shop on WhatsApp for today's gold price, availability, or help choosing a piece — or order directly in the chat if you prefer.</p>
             <span class="phone" dir="ltr">+966 54 675 1800</span>
             <a class="btn btn-wa" href="https://wa.me/966546751800" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.6.35-1.1.25-1.21-.11-.1-.23-.16-.48-.29"/></svg>
-              Chat on WhatsApp
+              <span data-i18n="bandChat">Chat on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -482,12 +567,12 @@
     </main>
     <footer class="site">
       <div class="foot-in">
-        <div class="fname">Warod Al.Wadi</div>
-        <div class="fsub">Jewelry</div>
-        <p>Al Batha, Riyadh · Villaggio Mall, Gate 3 · <a href="tel:+966546751800" dir="ltr">+966 54 675 1800</a></p>
+        <div class="fname" data-i18n="brandName">Warod Al.Wadi</div>
+        <div class="fsub" data-i18n="brandSub">Jewelry</div>
+        <p data-i18n="footAddr">Al Batha, Riyadh · Villaggio Mall, Gate 3 · <a href="tel:+966546751800" dir="ltr">+966 54 675 1800</a></p>
         <div class="foot-line" aria-hidden="true"></div>
-        <p class="foot-note">This page is an e-commerce design preview prepared for Warod Al.Wadi Jewelry. All product photos are the shop's own posters. Prices shown are the shop's real poster prices where printed on the poster; pieces without a printed price are marked “Price on request” and confirmed by karat and weight. The header redraws the shop's existing lotus logo for the web — a refined logo file can be included in the full website. FREE delivery in Riyadh.</p>
-        <p class="foot-credit">Designed by StarConsole</p>
+        <p class="foot-note" data-i18n="footNote">This page is an e-commerce design preview prepared for Warod Al.Wadi Jewelry. All product photos are the shop's own posters. Prices shown are the shop's real poster prices where printed on the poster; pieces without a printed price are marked “Price on request” and confirmed by karat and weight. The header redraws the shop's existing lotus logo for the web — a refined logo file can be included in the full website. FREE delivery in Riyadh.</p>
+        <p class="foot-credit" data-i18n="footCredit">Designed by StarConsole</p>
       </div>
     </footer>
     <a class="wa-float" href="https://wa.me/966546751800?text=Hello%20Warod%20Al.Wadi%20Jewelry%2C%20I%20have%20a%20question%20about%20a%20piece." target="_blank" rel="noopener" aria-label="Chat with Warod Al.Wadi Jewelry on WhatsApp">
@@ -495,14 +580,14 @@
     </a>
     <div class="overlay" id="overlay"></div>
     <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
-      <div class="drawer-head"><h3>Your Cart</h3><button class="close-btn" id="cartClose" type="button" aria-label="Close cart">✕</button></div>
+      <div class="drawer-head"><h3 data-i18n="drawerH">Your Cart</h3><button class="close-btn" id="cartClose" type="button" aria-label="Close cart">✕</button></div>
       <div class="drawer-items" id="drawerItems"></div>
       <div class="drawer-foot">
-        <div class="sum-row"><span>Subtotal</span><span id="drawerSubtotal">SAR 0</span></div>
-        <div class="sum-row"><span>Delivery (Riyadh)</span><span><strong>FREE</strong></span></div>
-        <div class="sum-row total"><span>Total</span><span id="drawerTotal">SAR 0</span></div>
-        <a class="btn btn-burgundy" href="#checkout" id="goCheckout">Go to Checkout</a>
-        <a class="btn btn-wa" id="drawerWa" href="https://wa.me/966546751800?text=Hello%20Warod%20Al.Wadi%20Jewelry%2C%20I%20would%20like%20to%20order%20on%20WhatsApp." target="_blank" rel="noopener">Order on WhatsApp instead</a>
+        <div class="sum-row"><span data-i18n="sumSubtotal">Subtotal</span><span id="drawerSubtotal">SAR 0</span></div>
+        <div class="sum-row"><span data-i18n="sumDelivery">Delivery (Riyadh)</span><span><strong data-i18n="freeWord">FREE</strong></span></div>
+        <div class="sum-row total"><span data-i18n="sumTotal">Total</span><span id="drawerTotal">SAR 0</span></div>
+        <a class="btn btn-burgundy" href="#checkout" id="goCheckout" data-i18n="goCheckout">Go to Checkout</a>
+        <a class="btn btn-wa" id="drawerWa" href="https://wa.me/966546751800?text=Hello%20Warod%20Al.Wadi%20Jewelry%2C%20I%20would%20like%20to%20order%20on%20WhatsApp." target="_blank" rel="noopener"><span data-i18n="waInstead">Order on WhatsApp instead</span></a>
       </div>
     </aside>
     <script>
@@ -526,24 +611,172 @@
         { key: "all", label: "All Pieces" }, { key: "rings", label: "Rings" }, { key: "necklaces", label: "Necklaces" },
         { key: "sets", label: "Jewelry Sets" }, { key: "bracelets", label: "Bracelets" }, { key: "earrings", label: "Earrings" }
       ];
+      var LANG = "en";
+      var I18N = {
+        en: {
+          docTitle: "Warod Al.Wadi Jewelry — E-Commerce Preview",
+          ribbon: "E-Commerce Design Preview &nbsp;·&nbsp; Prepared for <strong>Warod Al.Wadi Jewelry</strong>",
+          brandName: "Warod Al.Wadi", brandSub: "Jewelry",
+          navShop: "Shop", navCheckout: "Checkout", navLocations: "Locations",
+          headWa: "WhatsApp", cartLabel: "Cart",
+          heroEyebrow: "Al Batha · Villaggio Mall Gate 3 · Riyadh",
+          heroH1: "Shop gold online, <em>pay securely</em>",
+          heroLede: "Browse more than 1,000 gold pieces — rings, necklaces, jewelry sets, bracelets and earrings — order online and pay your way, with FREE delivery in Riyadh.",
+          heroShop: "Shop the Collection", heroVisit: "Visit Our Stores",
+          statPieces: "Gold pieces in store", statLocs: "Riyadh locations", statFreeB: "FREE", statFree: "Delivery in Riyadh",
+          trustSecure: "Secure online payment", trustPay: "Cash · Mada · Visa · Tabby · Tamara", trustDelivery: "FREE delivery in Riyadh",
+          shopKicker: "Online Store", shopH2: "Shop the collection",
+          shopP: "Your real products, live in the store: search and filter by category, add pieces to your cart, and check out online. Prices are your poster prices where printed — other pieces show their karat and weight.",
+          searchPh: "Search rings, necklaces, sets…", searchAria: "Search products",
+          catalogNote: "Every photo above is your own product poster. The full website will carry your complete catalogue of 1,000+ pieces, each with its photo, karat, weight and price.",
+          coKicker: "Checkout", coH2: "Complete your order",
+          coP: "Pay the way you already accept in store — Cash, Mada, Visa, Tabby or Tamara. Delivery in Riyadh is FREE.",
+          coPanelH: "Delivery &amp; payment",
+          lblName: "Full name", phName: "Your name", lblPhone: "Mobile number", phPhone: "05x xxx xxxx",
+          lblCity: "City", optRiyadh: "Riyadh — FREE delivery", optBatha: "Store pickup — Al Batha", optVillaggio: "Store pickup — Villaggio Mall, Gate 3",
+          lblAddress: "Delivery address (Riyadh)", phAddress: "District, street, building",
+          payH: "Payment method",
+          payMadaB: "Mada", payMadaS: "Pay with your Saudi bank card",
+          payVisaB: "Visa", payVisaS: "Credit or debit card",
+          payTabbyB: "Tabby", payTabbyS: "Buy now, pay later in installments",
+          payTamaraB: "Tamara", payTamaraS: "Pay later or split your payment",
+          payCashB: "Cash on Delivery", payCashS: "Pay on delivery or in store",
+          secureNote1: "In the full website, this step opens the secure payment gateway for the selected method.",
+          sumH: "Order summary",
+          secureNote2: "Delivery is FREE within Riyadh. Store pickup is also available at both locations.",
+          waInstead: "Order on WhatsApp instead",
+          locKicker: "Visit Us", locH2: "Two Riyadh locations",
+          gate1: "Location 1", loc1H: "Al Batha, Riyadh", loc1P: "Our Batha store in the heart of Riyadh's gold district.", loc1Addr: "Al Batha, Riyadh, Saudi Arabia",
+          gate2: "Location 2 · Gate 3", loc2H: "Villaggio Mall, Gate 3", loc2P: "Find us inside Villaggio Mall — enter through Gate 3.", loc2Addr: "Villaggio Mall, Gate 3, Al Batha, Riyadh, Saudi Arabia",
+          directions: "Get Directions",
+          delivB: "FREE delivery — Riyadh",
+          delivP: "Delivery is free within Riyadh on all orders. Customers outside Riyadh are welcome to order for store pickup, or contact us on WhatsApp.",
+          startShop: "Start Shopping",
+          bandH: "Questions about a piece?",
+          bandP: "Message the shop on WhatsApp for today's gold price, availability, or help choosing a piece — or order directly in the chat if you prefer.",
+          bandChat: "Chat on WhatsApp",
+          footAddr: "Al Batha, Riyadh · Villaggio Mall, Gate 3 · <a href=\"tel:+966546751800\" dir=\"ltr\">+966 54 675 1800</a>",
+          footNote: "This page is an e-commerce design preview prepared for Warod Al.Wadi Jewelry. All product photos are the shop's own posters. Prices shown are the shop's real poster prices where printed on the poster; pieces without a printed price are marked “Price on request” and confirmed by karat and weight. The header redraws the shop's existing lotus logo for the web — a refined logo file can be included in the full website. FREE delivery in Riyadh.",
+          footCredit: "Designed by StarConsole",
+          drawerH: "Your Cart", sumSubtotal: "Subtotal", sumDelivery: "Delivery (Riyadh)", freeWord: "FREE", sumTotal: "Total", goCheckout: "Go to Checkout",
+          addToCart: "Add to Cart", askPrice: "Ask Price on WhatsApp", priceOnRequest: "Price on request", onRequest: "On request",
+          remove: "Remove", cartEmpty: "Your cart is empty.<br />Browse the collection and add a piece you love.",
+          sumEmpty: "Your cart is empty. Add pieces from the shop above and they will appear here.",
+          onReqPieces: "Price-on-request pieces", confirmedByShop: "Confirmed by the shop", pricedItems: " (priced items)",
+          emptyNote: "No pieces match your search. Try another word, or ask us on WhatsApp — with 1,000+ pieces in store, we likely have it.",
+          placeOrder: "Place Order", placeOrderPay: "Place Order & Pay",
+          waAskAbout: "Hello Warod Al.Wadi Jewelry, I would like to ask about the ",
+          waAskPrice: "Hello Warod Al.Wadi Jewelry, please tell me the price of the ",
+          waOrderText: "Hello Warod Al.Wadi Jewelry, I would like to order on WhatsApp.",
+          waQuestionText: "Hello Warod Al.Wadi Jewelry, I have a question about a piece.",
+          msgEmpty: "Your cart is empty — please add at least one piece from the shop above, then place your order.",
+          msgCash: "Preview only: in the full website, this confirms your order of {total} for cash payment on delivery or in store, with FREE delivery in Riyadh.",
+          msgBnpl: "Preview only: in the full website, this button opens {pay} to split your order of {total} into installments, and you receive an order confirmation once approved.",
+          msgCard: "Preview only: in the full website, this button opens the secure {pay} payment page for your order of {total}, with FREE delivery in Riyadh, and you receive an order confirmation once payment succeeds.",
+          msgOnReq: " Price-on-request pieces are confirmed by the shop first."
+        },
+        ar: {
+          docTitle: "مجوهرات ورود الوادي — معاينة متجر إلكتروني",
+          ribbon: "معاينة تصميم متجر إلكتروني &nbsp;·&nbsp; مُعدّة لـ <strong>مجوهرات ورود الوادي</strong>",
+          brandName: "ورود الوادي", brandSub: "مجوهرات",
+          navShop: "المتجر", navCheckout: "إتمام الطلب", navLocations: "مواقعنا",
+          headWa: "واتساب", cartLabel: "السلة",
+          heroEyebrow: "البطحاء · فيلاجيو مول بوابة 3 · الرياض",
+          heroH1: "تسوّق الذهب عبر الإنترنت، <em>وادفع بأمان</em>",
+          heroLede: "تصفح أكثر من 1,000 قطعة ذهبية — خواتم وقلائد وأطقم مجوهرات وأساور وأقراط — اطلب عبر الإنترنت وادفع بالطريقة التي تناسبك، مع توصيل مجاني داخل الرياض.",
+          heroShop: "تسوّق المجموعة", heroVisit: "زوروا متاجرنا",
+          statPieces: "قطعة ذهبية في المتجر", statLocs: "فرعان في الرياض", statFreeB: "مجاني", statFree: "التوصيل داخل الرياض",
+          trustSecure: "دفع آمن عبر الإنترنت", trustPay: "نقداً · مدى · فيزا · تابي · تمارا", trustDelivery: "توصيل مجاني داخل الرياض",
+          shopKicker: "المتجر الإلكتروني", shopH2: "تسوّق المجموعة",
+          shopP: "منتجاتكم الحقيقية، مباشرة في المتجر: ابحثوا وصفّوا حسب الفئة، أضيفوا القطع إلى السلة، وأتمّوا الطلب عبر الإنترنت. الأسعار هي أسعار ملصقاتكم حيثما طُبعت — والقطع الأخرى تظهر عيارها ووزنها.",
+          searchPh: "ابحث عن خواتم، قلائد، أطقم…", searchAria: "ابحث في المنتجات",
+          catalogNote: "كل صورة أعلاه هي ملصق منتجاتكم الخاص. سيحمل الموقع الكامل كتالوجكم الكامل بأكثر من 1,000 قطعة، لكل منها صورتها وعيارها ووزنها وسعرها.",
+          coKicker: "إتمام الطلب", coH2: "أكمل طلبك",
+          coP: "ادفع بالطريقة التي تقبلونها في المتجر — نقداً أو مدى أو فيزا أو تابي أو تمارا. التوصيل داخل الرياض مجاني.",
+          coPanelH: "التوصيل والدفع",
+          lblName: "الاسم الكامل", phName: "اسمك", lblPhone: "رقم الجوال", phPhone: "05x xxx xxxx",
+          lblCity: "المدينة", optRiyadh: "الرياض — توصيل مجاني", optBatha: "استلام من المتجر — البطحاء", optVillaggio: "استلام من المتجر — فيلاجيو مول، بوابة 3",
+          lblAddress: "عنوان التوصيل (الرياض)", phAddress: "الحي، الشارع، المبنى",
+          payH: "طريقة الدفع",
+          payMadaB: "مدى", payMadaS: "ادفع ببطاقتك البنكية السعودية",
+          payVisaB: "فيزا", payVisaS: "بطاقة ائتمانية أو خصم مباشر",
+          payTabbyB: "تابي", payTabbyS: "اشترِ الآن وادفع لاحقاً على أقساط",
+          payTamaraB: "تمارا", payTamaraS: "ادفع لاحقاً أو قسّم دفعتك",
+          payCashB: "الدفع عند الاستلام", payCashS: "ادفع عند التوصيل أو في المتجر",
+          secureNote1: "في الموقع الكامل، تفتح هذه الخطوة بوابة الدفع الآمنة للطريقة المختارة.",
+          sumH: "ملخص الطلب",
+          secureNote2: "التوصيل مجاني داخل الرياض. الاستلام من المتجر متاح أيضاً في كلا الفرعين.",
+          waInstead: "اطلب عبر واتساب بدلاً من ذلك",
+          locKicker: "زورونا", locH2: "فرعان في الرياض",
+          gate1: "الفرع 1", loc1H: "البطحاء، الرياض", loc1P: "متجرنا في البطحاء في قلب حي الذهب بالرياض.", loc1Addr: "البطحاء، الرياض، المملكة العربية السعودية",
+          gate2: "الفرع 2 · بوابة 3", loc2H: "فيلاجيو مول، بوابة 3", loc2P: "تجدوننا داخل فيلاجيو مول — ادخلوا من بوابة 3.", loc2Addr: "فيلاجيو مول، بوابة 3، البطحاء، الرياض، المملكة العربية السعودية",
+          directions: "احصل على الاتجاهات",
+          delivB: "توصيل مجاني — الرياض",
+          delivP: "التوصيل مجاني داخل الرياض لجميع الطلبات. العملاء خارج الرياض مرحب بهم للطلب والاستلام من المتجر، أو التواصل معنا عبر واتساب.",
+          startShop: "ابدأ التسوق",
+          bandH: "عندك سؤال عن قطعة؟",
+          bandP: "راسل المتجر عبر واتساب لمعرفة سعر الذهب اليوم أو التوفر أو المساعدة في اختيار قطعة — أو اطلب مباشرة في المحادثة إذا رغبت.",
+          bandChat: "تحدث عبر واتساب",
+          footAddr: "البطحاء، الرياض · فيلاجيو مول، بوابة 3 · <a href=\"tel:+966546751800\" dir=\"ltr\">+966 54 675 1800</a>",
+          footNote: "هذه الصفحة معاينة لتصميم متجر إلكتروني مُعدّة لمجوهرات ورود الوادي. جميع صور المنتجات هي ملصقات المتجر الخاصة. الأسعار المعروضة هي أسعار الملصقات الحقيقية حيثما طُبعت على الملصق؛ والقطع التي لا تحمل سعراً مطبوعاً تُعلَّم بـ «السعر عند الطلب» وتُؤكَّد بالعيار والوزن. يعيد الترويسة رسم شعار اللوتس الحالي للمتجر للويب — ويمكن تضمين ملف شعار مُحسّن في الموقع الكامل. توصيل مجاني داخل الرياض.",
+          footCredit: "تصميم StarConsole",
+          drawerH: "سلة التسوق", sumSubtotal: "المجموع الفرعي", sumDelivery: "التوصيل (الرياض)", freeWord: "مجاني", sumTotal: "الإجمالي", goCheckout: "الذهاب إلى إتمام الطلب",
+          addToCart: "أضف إلى السلة", askPrice: "اسأل عن السعر عبر واتساب", priceOnRequest: "السعر عند الطلب", onRequest: "عند الطلب",
+          remove: "إزالة", cartEmpty: "سلتك فارغة.<br />تصفح المجموعة وأضف قطعة تعجبك.",
+          sumEmpty: "سلتك فارغة. أضف قطعاً من المتجر أعلاه وستظهر هنا.",
+          onReqPieces: "قطع السعر عند الطلب", confirmedByShop: "يؤكدها المتجر", pricedItems: " (القطع المسعّرة)",
+          emptyNote: "لا توجد قطع مطابقة لبحثك. جرّب كلمة أخرى، أو اسألنا عبر واتساب — مع أكثر من 1,000 قطعة في المتجر، غالباً لدينا ما تبحث عنه.",
+          placeOrder: "تأكيد الطلب", placeOrderPay: "تأكيد الطلب والدفع",
+          waAskAbout: "مرحباً مجوهرات ورود الوادي، أود الاستفسار عن ",
+          waAskPrice: "مرحباً مجوهرات ورود الوادي، من فضلك أخبرني بسعر ",
+          waOrderText: "مرحباً مجوهرات ورود الوادي، أود أن أطلب عبر واتساب.",
+          waQuestionText: "مرحباً مجوهرات ورود الوادي، لدي سؤال عن قطعة.",
+          msgEmpty: "سلتك فارغة — من فضلك أضف قطعة واحدة على الأقل من المتجر أعلاه، ثم أكّد طلبك.",
+          msgCash: "معاينة فقط: في الموقع الكامل، يؤكد هذا طلبك بقيمة {total} للدفع نقداً عند التوصيل أو في المتجر، مع توصيل مجاني داخل الرياض.",
+          msgBnpl: "معاينة فقط: في الموقع الكامل، يفتح هذا الزر {pay} لتقسيم طلبك بقيمة {total} إلى أقساط، وستصلك رسالة تأكيد الطلب عند الموافقة.",
+          msgCard: "معاينة فقط: في الموقع الكامل، يفتح هذا الزر صفحة الدفع الآمنة عبر {pay} لطلبك بقيمة {total}، مع توصيل مجاني داخل الرياض، وستصلك رسالة تأكيد الطلب عند نجاح الدفع.",
+          msgOnReq: " قطع السعر عند الطلب يؤكدها المتجر أولاً."
+        }
+      };
+      var CAT_AR = { all: "كل القطع", rings: "خواتم", necklaces: "قلائد", sets: "أطقم مجوهرات", bracelets: "أساور", earrings: "أقراط" };
+      var PROD_AR = {
+        1: { name: "طقم مجوهرات القلب", meta: "قلادة وخاتم وأقراط — كمية محدودة", desc: "قلادة بتعليقة قلب مع خاتم وأقراط متناسقة، من ملصق عروضكم الخاص." },
+        2: { name: "خاتم الزهور", meta: "21 قيراط · 1.1 غرام · مقاس 6.5", desc: "خاتم مفتوح بنقشة زهور من ذهب 21 قيراط." },
+        3: { name: "خاتم ورقة الشجر", meta: "21 قيراط · 1.4 غرام · مقاس 7.5", desc: "خاتم منقوش بنقشة أوراق الشجر من ذهب 21 قيراط." },
+        4: { name: "خاتم الورقة الشبكي", meta: "21 قيراط · 1.3 غرام · مقاس 7", desc: "خاتم شبكي بنقشة أوراق من ذهب 21 قيراط." },
+        5: { name: "سوار 21 قيراط — طراز شوميه", meta: "21 قيراط · 10.8 غرام · طراز شوميه", desc: "سوار متعدد الخيوط بأقراص ذهبية متعددة الأوجه." },
+        6: { name: "أساور شوميه — زوج", meta: "7.8 غرام للواحدة · 15.6 غرام للزوج · مقاس 22", desc: "تصميم شوميه بخلايا النحل؛ تتوفر مقاسات أصغر." },
+        7: { name: "سوار حلقات 21 قيراط", meta: "21 قيراط · 11.2 غرام · 8 بوصة", desc: "سوار حلقات هندسي جريء من ذهب 21 قيراط." },
+        8: { name: "قلادة تعليقة الوردة", meta: "21 قيراط · 4.2 غرام", desc: "تعليقة مستطيلة بنقشة وردة مخرّمة مع شراشيب خرز." },
+        9: { name: "قلادة التعليقة البيضاوية", meta: "21 قيراط · 3.9 غرام", desc: "سلسلة خرز مع تعليقة بيضاوية وشراشيب." },
+        10: { name: "قلادة حرف N", meta: "21 قيراط · 3.2 غرام · سلسلة 18 سم", desc: "تعليقة حرف على سلسلة حبل — اسأل عن حرفك." },
+        11: { name: "قلادة الفراشة", meta: "21 قيراط · 2.9 غرام", desc: "تعليقة فراشة رقيقة من ذهب 21 قيراط." },
+        12: { name: "مجموعة أقراط 18 قيراط", meta: "18 قيراط · 0.8–2.1 غرام للزوج", desc: "ثمانية تصاميم — قلوب وعملات وأصداف وقطرات." },
+        13: { name: "مجموعة أقراط 21 قيراط", meta: "21 قيراط · 0.9–1.5 غرام للزوج", desc: "قلوب ودوائر وعُقد من ذهب 21 قيراط." },
+        14: { name: "خاتم عريض", meta: "21 قيراط · 6 غرام · مقاس 8", desc: "خاتم عريض بنقشة طوب منسوج من ذهب 21 قيراط." }
+      };
+      function T(k) { return I18N[LANG][k]; }
+      function pn(p) { return LANG === "ar" && PROD_AR[p.id] ? PROD_AR[p.id].name : p.name; }
+      function pm(p) { return LANG === "ar" && PROD_AR[p.id] ? PROD_AR[p.id].meta : p.meta; }
+      function pd(p) { return LANG === "ar" && PROD_AR[p.id] ? PROD_AR[p.id].desc : p.desc; }
       var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.6.35-1.1.25-1.21-.11-.1-.23-.16-.48-.29"/></svg>';
       var CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
       var activeCat = "all";
       var cart = {};
-      function fmt(n) { return "SAR " + n.toLocaleString("en-US"); }
+      function fmt(n) { return LANG === "ar" ? n.toLocaleString("en-US") + " ر.س" : "SAR " + n.toLocaleString("en-US"); }
       function cartCount() { var t = 0; for (var k in cart) t += cart[k]; return t; }
       function cartTotal() { var t = 0; for (var k in cart) { var p = PRODUCTS.find(function(x){ return x.id == k; }); if (p && p.price) t += p.price * cart[k]; } return t; }
       function hasOnRequest() { for (var k in cart) { var p = PRODUCTS.find(function(x){ return x.id == k; }); if (p && !p.price) return true; } return false; }
       function priceHTML(p) {
         if (p.price) return fmt(p.price) + (p.was ? ' <s class="was">' + fmt(p.was) + '</s>' : '');
-        return '<span class="onreq">Price on request</span>';
+        return '<span class="onreq">' + T("priceOnRequest") + '</span>';
       }
       function byId(id) { return PRODUCTS.find(function(x){ return x.id === id; }); }
       function renderFilters() {
         var el = document.getElementById("filters");
         el.innerHTML = CATEGORIES.map(function(c) {
           var n = c.key === "all" ? PRODUCTS.length : PRODUCTS.filter(function(p){ return p.cat === c.key; }).length;
-          return '<button type="button" class="chip' + (activeCat === c.key ? " active" : "") + '" data-cat="' + c.key + '">' + c.label + '<span class="cnt">' + n + '</span></button>';
+          return '<button type="button" class="chip' + (activeCat === c.key ? " active" : "") + '" data-cat="' + c.key + '">' + (LANG === "ar" ? CAT_AR[c.key] : c.label) + '<span class="cnt">' + n + '</span></button>';
         }).join("");
         var btns = el.querySelectorAll(".chip");
         for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function() { activeCat = this.getAttribute("data-cat"); renderFilters(); renderProducts(); });
@@ -552,27 +785,27 @@
         var q = document.getElementById("searchInput").value.trim().toLowerCase();
         var list = PRODUCTS.filter(function(p) {
           var okCat = activeCat === "all" || p.cat === activeCat;
-          var okQ = !q || (p.name + " " + p.label + " " + p.desc).toLowerCase().indexOf(q) !== -1;
+          var okQ = !q || ((p.name + " " + p.label + " " + p.desc + " " + (PROD_AR[p.id] ? PROD_AR[p.id].name + " " + PROD_AR[p.id].meta + " " + PROD_AR[p.id].desc : "")).toLowerCase().indexOf(q) !== -1);
           return okCat && okQ;
         });
         var grid = document.getElementById("productGrid");
         var note = document.getElementById("catalogNote");
         if (!list.length) {
-          grid.innerHTML = '<p class="empty-note">No pieces match your search. Try another word, or ask us on WhatsApp — with 1,000+ pieces in store, we likely have it.</p>';
+          grid.innerHTML = '<p class="empty-note">' + T("emptyNote") + '</p>';
           if (note) note.style.display = "none";
         } else {
           if (note) note.style.display = "";
           grid.innerHTML = list.map(function(p) {
-            var waText = encodeURIComponent(p.price ? "Hello Warod Al.Wadi Jewelry, I would like to ask about the " + p.name + " (" + fmt(p.price) + ")." : "Hello Warod Al.Wadi Jewelry, please tell me the price of the " + p.name + " (" + p.meta + ").");
+            var waText = encodeURIComponent(p.price ? T("waAskAbout") + pn(p) + " (" + fmt(p.price) + ")." : T("waAskPrice") + pn(p) + " (" + pm(p) + ").");
             var waHref = 'https://wa.me/966546751800?text=' + waText;
             var actions = p.price
-              ? '<button type="button" class="add-btn" data-add="' + p.id + '">' + CART_SVG + ' Add to Cart</button><a class="wa-mini" href="' + waHref + '" target="_blank" rel="noopener" aria-label="Ask about ' + p.name + ' on WhatsApp">' + WA_SVG + '<span class="wa-txt">WhatsApp</span></a>'
-              : '<a class="ask-btn" href="' + waHref + '" target="_blank" rel="noopener" aria-label="Ask the price of ' + p.name + ' on WhatsApp">' + WA_SVG + ' Ask Price on WhatsApp</a>';
-            return '<article class="pcard"><div class="ph"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /></div><div class="tx"><h3>' + p.name + '</h3><p class="meta">' + p.meta + '</p><p class="desc">' + p.desc + '</p><div class="price">' + priceHTML(p) + '</div><div class="actions">' + actions + '</div></div></article>';
+              ? '<button type="button" class="add-btn" data-add="' + p.id + '">' + CART_SVG + ' ' + T("addToCart") + '</button><a class="wa-mini" href="' + waHref + '" target="_blank" rel="noopener" aria-label="Ask about ' + p.name + ' on WhatsApp">' + WA_SVG + '<span class="wa-txt">WhatsApp</span></a>'
+              : '<a class="ask-btn" href="' + waHref + '" target="_blank" rel="noopener" aria-label="Ask the price of ' + p.name + ' on WhatsApp">' + WA_SVG + ' ' + T("askPrice") + '</a>';
+            return '<article class="pcard"><div class="ph"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /></div><div class="tx"><h3>' + pn(p) + '</h3><p class="meta">' + pm(p) + '</p><p class="desc">' + pd(p) + '</p><div class="price">' + priceHTML(p) + '</div><div class="actions">' + actions + '</div></div></article>';
           }).join("");
         }
         var catObj = CATEGORIES.find(function(c){ return c.key === activeCat; });
-        document.getElementById("resultNote").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " sample pieces" + (activeCat !== "all" ? " in " + catObj.label : "") + (q ? ' for "' + q + '"' : "") + ".";
+        document.getElementById("resultNote").textContent = LANG === "ar" ? "عرض " + list.length + " من " + PRODUCTS.length + " قطعة تجريبية" + (activeCat !== "all" ? " في " + CAT_AR[activeCat] : "") + (q ? ' لـ "' + q + '"' : "") + "." : "Showing " + list.length + " of " + PRODUCTS.length + " sample pieces" + (activeCat !== "all" ? " in " + catObj.label : "") + (q ? ' for "' + q + '"' : "") + ".";
         var adds = grid.querySelectorAll("[data-add]");
         for (var i = 0; i < adds.length; i++) {
           adds[i].addEventListener("click", function() {
@@ -587,11 +820,11 @@
         var box = document.getElementById("drawerItems");
         var ids = Object.keys(cart);
         if (!ids.length) {
-          box.innerHTML = '<p class="drawer-empty">Your cart is empty.<br />Browse the collection and add a piece you love.</p>';
+          box.innerHTML = '<p class="drawer-empty">' + T("cartEmpty") + '</p>';
         } else {
           box.innerHTML = ids.map(function(k) {
             var p = byId(parseInt(k, 10)); if (!p) return "";
-            return '<div class="d-item"><img src="' + p.img + '" alt="' + p.alt + '" /><div class="di-tx"><div class="di-name">' + p.name + '</div><div class="di-price">' + (p.price ? fmt(p.price) : "Price on request") + '</div><div class="qty-row"><button type="button" class="qty-btn" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button><span class="qty-num">' + cart[k] + '</span><button type="button" class="qty-btn" data-inc="' + p.id + '" aria-label="Increase quantity">+</button><button type="button" class="remove-btn" data-rem="' + p.id + '">Remove</button></div></div></div>';
+            return '<div class="d-item"><img src="' + p.img + '" alt="' + p.alt + '" /><div class="di-tx"><div class="di-name">' + pn(p) + '</div><div class="di-price">' + (p.price ? fmt(p.price) : T("priceOnRequest")) + '</div><div class="qty-row"><button type="button" class="qty-btn" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button><span class="qty-num">' + cart[k] + '</span><button type="button" class="qty-btn" data-inc="' + p.id + '" aria-label="Increase quantity">+</button><button type="button" class="remove-btn" data-rem="' + p.id + '">' + T("remove") + '</button></div></div></div>';
           }).join("");
         }
         document.getElementById("drawerSubtotal").textContent = fmt(cartTotal());
@@ -604,11 +837,11 @@
       function renderSummary() {
         var box = document.getElementById("summaryBody");
         var ids = Object.keys(cart);
-        if (!ids.length) { box.innerHTML = '<p class="sum-empty">Your cart is empty. Add pieces from the shop above and they will appear here.</p>'; return; }
-        var rows = ids.map(function(k) { var p = byId(parseInt(k, 10)); return '<div class="sum-row"><span>' + p.name + ' × ' + cart[k] + '</span><span>' + (p.price ? fmt(p.price * cart[k]) : "On request") + '</span></div>'; }).join("");
-        rows += '<div class="sum-row"><span>Delivery (Riyadh)</span><span><strong>FREE</strong></span></div>';
-        if (hasOnRequest()) rows += '<div class="sum-row"><span>Price-on-request pieces</span><span>Confirmed by the shop</span></div>';
-        rows += '<div class="sum-row total"><span>Total' + (hasOnRequest() ? " (priced items)" : "") + '</span><span>' + fmt(cartTotal()) + '</span></div>';
+        if (!ids.length) { box.innerHTML = '<p class="sum-empty">' + T("sumEmpty") + '</p>'; return; }
+        var rows = ids.map(function(k) { var p = byId(parseInt(k, 10)); return '<div class="sum-row"><span>' + pn(p) + ' × ' + cart[k] + '</span><span>' + (p.price ? fmt(p.price * cart[k]) : T("onRequest")) + '</span></div>'; }).join("");
+        rows += '<div class="sum-row"><span>' + T("sumDelivery") + '</span><span><strong>' + T("freeWord") + '</strong></span></div>';
+        if (hasOnRequest()) rows += '<div class="sum-row"><span>' + T("onReqPieces") + '</span><span>' + T("confirmedByShop") + '</span></div>';
+        rows += '<div class="sum-row total"><span>' + T("sumTotal") + (hasOnRequest() ? T("pricedItems") : "") + '</span><span>' + fmt(cartTotal()) + '</span></div>';
         box.innerHTML = rows;
       }
       function syncCart() {
@@ -629,7 +862,7 @@
       var payRadios = document.querySelectorAll('input[name="pay"]');
       function syncPlaceBtn() {
         var checked = document.querySelector('input[name="pay"]:checked');
-        document.getElementById("placeBtn").textContent = checked && checked.value === "cash" ? "Place Order" : "Place Order & Pay";
+        document.getElementById("placeBtn").textContent = checked && checked.value === "cash" ? T("placeOrder") : T("placeOrderPay");
       }
       for (var pi = 0; pi < payRadios.length; pi++) payRadios[pi].addEventListener("change", syncPlaceBtn);
       syncPlaceBtn();
@@ -639,13 +872,44 @@
         var pay = document.querySelector('input[name="pay"]:checked');
         var payLabels = { mada: "Mada", visa: "Visa", tabby: "Tabby", tamara: "Tamara", cash: "Cash" };
         var payLabel = payLabels[pay.value] || "online";
-        if (!cartCount()) { msg.textContent = "Your cart is empty — please add at least one piece from the shop above, then place your order."; }
-        else if (pay.value === "cash") { msg.textContent = "Preview only: in the full website, this confirms your order of " + fmt(cartTotal()) + " for cash payment on delivery or in store, with FREE delivery in Riyadh." + (hasOnRequest() ? " Price-on-request pieces are confirmed by the shop first." : ""); }
-        else if (pay.value === "tabby" || pay.value === "tamara") { msg.textContent = "Preview only: in the full website, this button opens " + payLabel + " to split your order of " + fmt(cartTotal()) + " into installments, and you receive an order confirmation once approved." + (hasOnRequest() ? " Price-on-request pieces are confirmed by the shop first." : ""); }
-        else { msg.textContent = "Preview only: in the full website, this button opens the secure " + payLabel + " payment page for your order of " + fmt(cartTotal()) + ", with FREE delivery in Riyadh, and you receive an order confirmation once payment succeeds." + (hasOnRequest() ? " Price-on-request pieces are confirmed by the shop first." : ""); }
+        var onReqNote = hasOnRequest() ? T("msgOnReq") : "";
+        if (!cartCount()) { msg.textContent = T("msgEmpty"); }
+        else if (pay.value === "cash") { msg.textContent = T("msgCash").replace("{total}", fmt(cartTotal())) + onReqNote; }
+        else if (pay.value === "tabby" || pay.value === "tamara") { msg.textContent = T("msgBnpl").replace("{pay}", payLabel).replace("{total}", fmt(cartTotal())) + onReqNote; }
+        else { msg.textContent = T("msgCard").replace("{pay}", payLabel).replace("{total}", fmt(cartTotal())) + onReqNote; }
         msg.classList.add("show");
         msg.scrollIntoView({ behavior: "smooth", block: "center" });
       });
+      function applyStatic() {
+        var dict = I18N[LANG];
+        var els = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < els.length; i++) { var k = els[i].getAttribute("data-i18n"); if (dict[k] != null) els[i].innerHTML = dict[k]; }
+        var phs = document.querySelectorAll("[data-i18n-ph]");
+        for (var j = 0; j < phs.length; j++) { var k2 = phs[j].getAttribute("data-i18n-ph"); if (dict[k2] != null) phs[j].setAttribute("placeholder", dict[k2]); }
+        document.getElementById("searchInput").setAttribute("aria-label", dict.searchAria);
+        document.title = dict.docTitle;
+      }
+      function updateWaLinks() {
+        var links = document.querySelectorAll('a[href*="wa.me"]');
+        for (var i = 0; i < links.length; i++) {
+          var dec = links[i].getAttribute("href");
+          try { dec = decodeURIComponent(dec); } catch (e) {}
+          if (dec.indexOf("order on WhatsApp") !== -1 || dec.indexOf("أطلب عبر واتساب") !== -1) links[i].setAttribute("href", "https://wa.me/966546751800?text=" + encodeURIComponent(T("waOrderText")));
+          else if (dec.indexOf("question about a piece") !== -1 || dec.indexOf("سؤال عن قطعة") !== -1) links[i].setAttribute("href", "https://wa.me/966546751800?text=" + encodeURIComponent(T("waQuestionText")));
+        }
+      }
+      function setLang(l) {
+        LANG = l;
+        document.documentElement.lang = l === "ar" ? "ar" : "en";
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.getElementById("langEn").classList.toggle("active", l === "en");
+        document.getElementById("langAr").classList.toggle("active", l === "ar");
+        document.getElementById("langEn").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+        document.getElementById("langAr").setAttribute("aria-pressed", l === "ar" ? "true" : "false");
+        applyStatic(); renderFilters(); renderProducts(); syncCart(); syncPlaceBtn(); updateWaLinks();
+      }
+      document.getElementById("langEn").addEventListener("click", function() { setLang("en"); });
+      document.getElementById("langAr").addEventListener("click", function() { setLang("ar"); });
       renderFilters(); renderProducts(); syncCart();
     </script>
   </body>
